@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Report Road Damage</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert" style="background:#f8d7da;color:#721c24;">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<div class="card">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>Category *</label>
+            <select name="category" required style="width:100%;padding:10px;">
+                <option value="">Select...</option>
+                <option value="pothole">🕳️ Pothole</option>
+                <option value="pavement_crack">🪨 Pavement Crack</option>
+                <option value="road_sign">🚦 Road Sign Damage</option>
+                <option value="other">📋 Other</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Latitude *</label>
+            <input type="text" name="location_lat" id="lat" required placeholder="-28.7385" value="-28.7385">
+            <small>Example: -28.7385</small>
+        </div>
+        
+        <div class="form-group">
+            <label>Longitude *</label>
+            <input type="text" name="location_lng" id="lng" required placeholder="24.7645" value="24.7645">
+            <small>Example: 24.7645</small>
+        </div>
+        
+        <div class="form-group">
+            <label>Description (Optional)</label>
+            <textarea name="description" rows="3" style="width:100%;padding:10px;"></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>Photo (Optional)</label>
+            <input type="file" name="photo" accept="image/*">
+        </div>
+        
+        <button type="submit" class="btn">Submit Report</button>
+    </form>
+</div>
+
+<script>
+// Auto-fill with Kimberley coordinates
+document.getElementById('lat').value = -28.7385;
+document.getElementById('lng').value = 24.7645;
+</script>
+{% endblock %}

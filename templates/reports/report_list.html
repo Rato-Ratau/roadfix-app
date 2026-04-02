@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>My Reports</h1>
+<a href="/reports/new/" class="btn">New Report</a>
+
+{% for report in reports %}
+<div class="card">
+    <p><strong>{{ report.get_category_display }}</strong></p>
+    <p>Reference: {{ report.reference_number }}</p>
+    <p>Status: {{ report.get_status_display }}</p>
+    <p>Date: {{ report.submitted_at }}</p>
+    <a href="/reports/{{ report.id }}/">View Details</a>
+</div>
+{% empty %}
+<p>No reports yet. <a href="/reports/new/">Create one</a></p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 style="color:#ff6b35;">Your Dashboard</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.total }}</div>
+        <div>Total Reports</div>
+    </div>
+    <div style="background:#856404;color:white;padding:25px;border-radius:20px;text-align:center;">
+        <div style="font-size:2.5rem;font-weight:bold;">{{ stats.pending }}</div>
+        <div>Pending</div>
+    </div>
+    <div style="background:#0c5460;color:white;padding:25px;border-radius:20px;text-align:center;">
+        <div style="font-size:2.5rem;font-weight:bold;">{{ stats.in_progress }}</div>
+        <div>In Progress</div>
+    </div>
+    <div style="background:#28a745;color:white;padding:25px;border-radius:20px;text-align:center;">
+        <div style="font-size:2.5rem;font-weight:bold;">{{ stats.resolved }}</div>
+        <div>Resolved</div>
+    </div>
+</div>
+
+<h2>Recent Reports</h2>
+
+{% if recent_reports %}
+    {% for report in recent_reports %}
+    <div class="card">
+        <p><strong style="color:#ff6b35;">{{ report.reference_number }}</strong> - {{ report.get_category_display }}</p>
+        <p>Status: 
+            {% if report.status == 'pending' %}
+                <span class="status-pending">Pending</span>
+            {% elif report.status == 'in_progress' %}
+                <span class="status-in_progress">In Progress</span>
+            {% else %}
+                <span class="status-resolved">Resolved</span>
+            {% endif %}
+        </p>
+        <p>Submitted: {{ report.submitted_at|date:"M d, Y H:i" }}</p>
+        <a href="/reports/{{ report.id }}/" style="color:#ff6b35;text-decoration:none;">View Details →</a>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card" style="text-align:center;">
+        <p>No reports yet.</p>
+        <a href="/reports/new/" class="btn">Report an Issue</a>
+    </div>
+{% endif %}
+{% endblock %}

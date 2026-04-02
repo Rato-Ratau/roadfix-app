@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="/reports/">← Back to Reports</a>
+
+<div class="card">
+    <h2>Report Details</h2>
+    <p><strong>Reference:</strong> {{ report.reference_number }}</p>
+    <p><strong>Category:</strong> {{ report.get_category_display }}</p>
+    <p><strong>Status:</strong> {{ report.get_status_display }}</p>
+    <p><strong>Location:</strong> Lat: {{ report.location_lat }}, Lng: {{ report.location_lng }}</p>
+    <p><strong>Submitted:</strong> {{ report.submitted_at }}</p>
+    {% if report.description %}
+        <p><strong>Description:</strong> {{ report.description }}</p>
+    {% endif %}
+</div>
+{% endblock %}
